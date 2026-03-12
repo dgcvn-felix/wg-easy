@@ -82,6 +82,21 @@
               :label="$t('general.persistentKeepalive')"
             />
           </FormGroup>
+          <FormGroup>
+            <FormHeading>Bandwidth Limits</FormHeading>
+            <FormNullNumberField
+              id="downloadLimit"
+              v-model="downloadLimit"
+              label="Download Limit (Mbps)"
+              :description="'Maximum download speed in Mbps. Leave empty for unlimited.'"
+            />
+            <FormNullNumberField
+              id="uploadLimit"
+              v-model="uploadLimit"
+              label="Upload Limit (Mbps)"
+              :description="'Maximum upload speed in Mbps. Leave empty for unlimited.'"
+            />
+          </FormGroup>
           <FormGroup v-if="globalStore.information?.isAwg">
             <FormHeading>{{ $t('awg.obfuscationParameters') }}</FormHeading>
 
@@ -215,6 +230,24 @@ const { data: _data, refresh } = await useFetch(`/api/client/${id}`, {
   method: 'get',
 });
 const data = toRef(_data.value);
+
+const downloadLimit = computed({
+  get: () => data.value?.downloadLimit ? data.value.downloadLimit / 1000 : null,
+  set: (value: number | null) => {
+    if (data.value) {
+      data.value.downloadLimit = value ? value * 1000 : null;
+    }
+  }
+});
+
+const uploadLimit = computed({
+  get: () => data.value?.uploadLimit ? data.value.uploadLimit / 1000 : null,
+  set: (value: number | null) => {
+    if (data.value) {
+      data.value.uploadLimit = value ? value * 1000 : null;
+    }
+  }
+});
 
 const _submit = useSubmit(
   `/api/client/${id}`,

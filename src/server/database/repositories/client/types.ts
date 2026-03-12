@@ -83,6 +83,8 @@ export const ClientUpdateSchema = schemaForType<UpdateClientType>()(
     persistentKeepalive: PersistentKeepaliveSchema,
     serverEndpoint: AddressSchema.nullable(),
     dns: DnsSchema.nullable(),
+    downloadLimit: z.number().int().positive().nullable().optional(),
+    uploadLimit: z.number().int().positive().nullable().optional(),
   })
 );
 

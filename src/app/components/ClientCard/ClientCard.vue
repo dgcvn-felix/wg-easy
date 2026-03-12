@@ -17,6 +17,12 @@
             <div>
               <ClientCardLastSeen :client="client" />
             </div>
+            <div v-if="client.downloadLimit || client.uploadLimit" class="text-xs text-gray-500 dark:text-neutral-400">
+              Limits: 
+              <span v-if="client.downloadLimit">↓{{ (client.downloadLimit / 1000).toFixed(1) }}Mbps</span>
+              <span v-if="client.downloadLimit && client.uploadLimit"> / </span>
+              <span v-if="client.uploadLimit">↑{{ (client.uploadLimit / 1000).toFixed(1) }}Mbps</span>
+            </div>
           </div>
           <ClientCardOneTimeLink :client="client" />
           <ClientCardExpireDate :client="client" />

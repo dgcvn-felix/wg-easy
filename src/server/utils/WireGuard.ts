@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import debug from 'debug';
 import { encodeQR } from 'qr';
 import type { InterfaceType } from '#db/repositories/interface/types';
+import { TrafficControl } from './tc';
 
 const WG_DEBUG = debug('WireGuard');
 
@@ -16,6 +17,9 @@ class WireGuard {
     const wgInterface = await Database.interfaces.get();
     await this.#saveWireguardConfig(wgInterface);
     await this.#syncWireguardConfig(wgInterface);
+    
+    const clients = await Database.clients.getAll();
+    await TrafficControl.applyAllClientLimits(clients);
   }
 
   /**

@@ -47,6 +47,8 @@ export const client = sqliteTable('clients_table', {
   dns: text({ mode: 'json' }).$type<string[]>(),
   serverEndpoint: text('server_endpoint'),
   enabled: int({ mode: 'boolean' }).notNull(),
+  downloadLimit: int('download_limit'),
+  uploadLimit: int('upload_limit'),
   createdAt: text('created_at')
     .notNull()
     .default(sql`(CURRENT_TIMESTAMP)`),
