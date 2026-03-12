@@ -31,6 +31,21 @@ export const useClientsStore = defineStore('Clients', () => {
   const clients = ref<null | LocalClient[]>(null);
   const clientsPersist = ref<Record<string, ClientPersist>>({});
 
+  const currentPage = ref(1);
+  const pageSize = ref(20);
+
+  const totalPages = computed(() => {
+    if (!clients.value) return 0;
+    return Math.ceil(clients.value.length / pageSize.value);
+  });
+
+  const paginatedClients = computed(() => {
+    if (!clients.value) return null;
+    const start = (currentPage.value - 1) * pageSize.value;
+    const end = start + pageSize.value;
+    return clients.value.slice(start, end);
+  });
+
   const searchParams = ref({
     filter: undefined as string | undefined,
   });
@@ -141,7 +156,37 @@ export const useClientsStore = defineStore('Clients', () => {
   function setSearchQuery(filter: string) {
     clients.value = null;
     searchParams.value.filter = filter || undefined;
+    currentPage.value = 1;
   }
 
-  return { clients, clientsPersist, refresh, _clients, setSearchQuery };
+  function setPage(page: number) {
+    currentPage.value = page;
+  }
+
+  function nextPage() {
+    if (currentPage.value < totalPages.value) {
+      currentPage.value++;
+    }
+  }
+
+  function prevPage() {
+    if (currentPage.value > 1) {
+      currentPage.value--;
+    }
+  }
+
+  return { 
+    clients, 
+    clientsPersist, 
+    refresh, 
+    _clients, 
+    setSearchQuery,
+    currentPage,
+    pageSize,
+    totalPages,
+    paginatedClients,
+    setPage,
+    nextPage,
+    prevPage,
+  };
 });

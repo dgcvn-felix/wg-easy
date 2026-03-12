@@ -2,7 +2,9 @@
   <main>
     <Panel>
       <PanelHead>
-        <PanelHeadTitle :text="$t('pages.clients')" />
+        <PanelHeadTitle 
+          :text="clientsStore.clients ? `${$t('pages.clients')} (${clientsStore.clients.length})` : $t('pages.clients')" 
+        />
         <PanelHeadBoat>
           <ClientsSearch />
           <ClientsSort />
