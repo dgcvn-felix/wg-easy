@@ -130,7 +130,7 @@ export const useClientsStore = defineStore('Clients', () => {
     if (transformedClients !== undefined) {
       transformedClients = sortByProperty(
         transformedClients,
-        'name',
+        globalStore.sortProperty,
         globalStore.sortClient
       );
     }

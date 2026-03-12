@@ -3,7 +3,12 @@ export const useGlobalStore = defineStore('Global', () => {
     method: 'get',
   });
 
-  const sortClient = ref(true); // Sort clients by name, true = asc, false = desc
+  const sortClient = ref(false);
+
+  const sortProperty = useCookie<'createdAt' | 'name'>('sortProperty', {
+    default: () => 'createdAt',
+    maxAge: 365 * 24 * 60 * 60,
+  });
 
   const uiShowCharts = useCookie<boolean>('uiShowCharts', {
     default: () => false,
@@ -21,6 +26,7 @@ export const useGlobalStore = defineStore('Global', () => {
 
   return {
     sortClient,
+    sortProperty,
     information,
     uiShowCharts,
     toggleCharts,
